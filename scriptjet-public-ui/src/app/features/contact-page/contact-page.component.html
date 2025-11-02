@@ -1,0 +1,47 @@
+<!-- Page Header -->
+<section class="bg-white border-b">
+  <div class="container py-12 text-center">
+    <h1 class="text-4xl font-extrabold text-slate-900">Contact Us</h1>
+    <p class="mt-2 text-lg text-slate-600">Have a question or need support? Send us a message.</p>
+  </div>
+</section>
+
+<!-- Contact Form -->
+<section class="py-16">
+  <div class="container max-w-2xl mx-auto">
+    <div class="card p-8">
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        <div>
+          <label for="name" class="form-label">Full Name</label>
+          <input id="name" formControlName="name" class="form-input">
+        </div>
+        <div>
+          <label for="email" class="form-label">Email Address</label>
+          <input id="email" type="email" formControlName="email" class="form-input">
+        </div>
+        <div>
+          <label for="subject" class="form-label">Subject</label>
+          <input id="subject" formControlName="subject" class="form-input">
+        </div>
+        <div>
+          <label for="message" class="form-label">Message</label>
+          <textarea id="message" formControlName="message" rows="5" class="form-input"></textarea>
+        </div>
+        <div>
+          <button type="submit" [disabled]="contactForm.invalid || formStatus === 'loading'" class="btn btn-primary w-full">
+            <span *ngIf="formStatus !== 'loading'">Send Message</span>
+            <span *ngIf="formStatus === 'loading'">Sending...</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Form Status Messages -->
+      <div *ngIf="formStatus === 'success'" class="mt-4 p-4 bg-green-100 text-green-800 rounded-md text-center">
+        Thank you for your message! We'll get back to you shortly.
+      </div>
+      <div *ngIf="formStatus === 'error'" class="mt-4 p-4 bg-red-100 text-red-800 rounded-md text-center">
+        Sorry, there was an error sending your message. Please try again later.
+      </div>
+    </div>
+  </div>
+</section>

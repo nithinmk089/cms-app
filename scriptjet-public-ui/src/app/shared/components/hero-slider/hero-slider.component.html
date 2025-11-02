@@ -1,0 +1,38 @@
+<div #swiperContainer class="swiper hero-swiper relative w-full h-full group">
+  <div class="swiper-wrapper">
+    <div *ngFor="let product of products" class="swiper-slide">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div class="p-4 sm:p-6 md:p-8 flex justify-center">
+          <div class="rounded-lg shadow-2xl overflow-hidden bg-white max-w-xl w-full">
+            <img [src]="'assets/products/' + product.id + '.png'" 
+                 [alt]="product.name" 
+                 class="w-full h-auto object-cover"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div class="hidden items-center justify-center bg-slate-100 aspect-[16/9] w-full">
+              <span class="text-slate-400 font-medium">Image not available</span>
+            </div>
+          </div>
+        </div>
+        <div class="px-4 pb-8 sm:px-6 lg:py-8 text-center lg:text-left">
+          <h3 class="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">{{ product.name }}</h3>
+          <p class="mt-4 text-lg md:text-xl text-slate-600 max-w-prose mx-auto lg:mx-0">{{ product.tagline }}</p>
+          <ul class="mt-8 space-y-4 text-slate-700 inline-block text-left" *ngIf="getFeatures(product).length > 0">
+            <li *ngFor="let feature of getFeatures(product).slice(0, 4)" class="flex items-start">
+              <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+              <span class="text-lg">{{ feature }}</span>
+            </li>
+          </ul>
+
+          <div class="mt-10">
+            <app-button [routerLink]="['/products', product.id]" variant="primary">
+              View Product Details
+            </app-button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="swiper-button-prev hidden lg:flex"></div>
+  <div class="swiper-button-next hidden lg:flex"></div>
+</div>

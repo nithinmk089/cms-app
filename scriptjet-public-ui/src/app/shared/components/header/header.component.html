@@ -1,0 +1,44 @@
+<header class="bg-white shadow-md sticky top-0 z-40">
+  <div class="container py-4">
+    <div class="flex justify-between items-center">
+      
+      <!-- Logo Group -->
+      <a routerLink="/" class="flex items-center space-x-3">
+        <img src="assets/Site Logo.png" alt="ScriptJet Icon" class="h-8 w-auto"> 
+        <img src="assets/company.png" alt="ScriptJet.net Name" class="h-10 w-auto">
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex space-x-8">
+        <a routerLink="/" routerLinkActive="text-indigo-600" [routerLinkActiveOptions]="{exact: true}" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Home</a>
+        <a routerLink="/products" routerLinkActive="text-indigo-600" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Products</a> <!-- <-- ADD THIS LINK -->
+        <a routerLink="/blog" routerLinkActive="text-indigo-600" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Blog</a>
+        <a routerLink="/release-notes" routerLinkActive="text-indigo-600" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Release Notes</a>
+        <a routerLink="/faqs" routerLinkActive="text-indigo-600" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">FAQ</a>
+        <a routerLink="/contact" routerLinkActive="text-indigo-600" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden">
+        <button (click)="toggleMobileMenu()" class="text-slate-600 hover:text-indigo-600 focus:outline-none">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path *ngIf="!isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            <path *ngIf="isMobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div [ngClass]="{'block': isMobileMenuOpen, 'hidden': !isMobileMenuOpen}" class="md:hidden mt-4">
+      <nav class="flex flex-col space-y-2">
+        <a routerLink="/" (click)="toggleMobileMenu()" routerLinkActive="bg-indigo-50 text-indigo-600" [routerLinkActiveOptions]="{exact: true}" class="block px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100">Home</a>
+        <a routerLink="/products" (click)="toggleMobileMenu()" routerLinkActive="bg-indigo-50 text-indigo-600" class="block px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100">Products</a> <!-- <-- ADD THIS LINK -->
+        <a routerLink="/blog" (click)="toggleMobileMenu()" routerLinkActive="bg-indigo-50 text-indigo-600" class="block px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100">Blog</a>
+        <a routerLink="/release-notes" (click)="toggleMobileMenu()" routerLinkActive="bg-indigo-50 text-indigo-600" class="block px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100">Release Notes</a>
+        <a routerLink="/faqs" (click)="toggleMobileMenu()" routerLinkActive="bg-indigo-50 text-indigo-600" class="block px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100">FAQ</a>
+        <a routerLink="/contact" (click)="toggleMobileMenu()" routerLinkActive="bg-indigo-50 text-indigo-600" class="block px-4 py-2 rounded-md text-slate-600 hover:bg-slate-100">Contact</a>
+      </nav>
+    </div>
+  </div>
+</header>

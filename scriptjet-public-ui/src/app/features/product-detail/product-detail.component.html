@@ -1,0 +1,61 @@
+<!-- No more async pipe or loading template needed -->
+<ng-container *ngIf="data">
+  <div class="bg-white">
+    <!-- Product Header -->
+    <section class="border-b">
+      <div class="container py-12">
+        <h1 class="text-4xl font-extrabold text-slate-900 mb-2">{{ data.product.name }}</h1>
+        <p class="text-xl text-slate-600">{{ data.product.tagline }}</p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="container py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <!-- Left Column: Description & Release Notes -->
+        <div class="lg:col-span-2">
+          <!-- Marketing Description -->
+          <article>
+            <app-markdown-view [content]="data.product.marketingDescriptionMarkdown"></app-markdown-view>
+          </article>
+          
+          <!-- Release Notes -->
+          <article *ngIf="data.releaseNotes.length > 0" class="mt-12">
+            <h2 class="text-2xl font-bold text-slate-800 mb-4">Release History</h2>
+            <div class="space-y-6 border-l-2 border-slate-200 ml-2">
+              <div *ngFor="let note of data.releaseNotes" class="relative pl-8">
+                <div class="absolute -left-2 top-1 h-4 w-4 bg-indigo-600 rounded-full"></div>
+                <p class="font-semibold text-slate-800">Version {{ note.version }} <span class="text-sm font-normal text-slate-500 ml-2">- {{ note.releaseDate | date: 'longDate' }}</span></p>
+                <div class="text-sm">
+                  <app-markdown-view [content]="note.notesMarkdown"></app-markdown-view>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Right Column: Features & Actions -->
+        <aside class="lg:col-span-1">
+          <div class="sticky top-24 p-6 bg-slate-50 rounded-lg">
+            <!-- Action Buttons -->
+            <div class="space-y-3">
+              <a [href]="data.product.liveDemoUrl" target="_blank" class="btn btn-primary w-full">Live Demo</a>
+              <a [href]="data.product.codeCanyonUrl" target="_blank" class="btn btn-secondary w-full">Buy on CodeCanyon</a>
+            </div>
+
+            <!-- Features List -->
+            <div *ngIf="features.length > 0" class="mt-8">
+              <h3 class="text-lg font-semibold text-slate-800 mb-3">Key Features</h3>
+              <ul class="space-y-2">
+                <li *ngFor="let feature of features" class="flex items-start">
+                  <svg class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                  <span class="text-sm text-slate-700">{{ feature }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</ng-container>

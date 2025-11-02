@@ -1,0 +1,39 @@
+/* 1. Import Tailwind's base, components, and utilities layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 2. Set a professional background for the entire app */
+html, body {
+  @apply h-full bg-slate-50 font-sans;
+}
+
+/* 3. Define reusable component-like styles for a consistent UI */
+@layer components {
+  /* Form Inputs and Labels */
+  .form-label {
+    @apply block text-sm font-medium text-slate-700;
+  }
+  .form-input {
+    @apply mt-1 block w-full px-3 py-2 border border-slate-300 rounded-md shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-indigo-500;
+  }
+  .btn-secondary {
+    @apply text-slate-700 bg-white hover:bg-slate-50 border-slate-300 focus:ring-indigo-500;
+  }
+  .btn-danger {
+    @apply text-white bg-red-600 hover:bg-red-700 focus:ring-red-500;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-lg shadow;
+  }
+}

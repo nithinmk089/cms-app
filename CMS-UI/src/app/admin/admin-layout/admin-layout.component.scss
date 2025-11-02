@@ -1,0 +1,32 @@
+.admin-container {
+  height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+}
+
+.sidebar-header {
+  padding: 16px;
+  text-align: center;
+  background-color: rgba(0,0,0,0.04);
+}
+
+mat-nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.mat-list-item.active {
+  background-color: #3f51b5; // Primary color
+  color: white;
+}
+
+.toolbar {
+  display: flex;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}

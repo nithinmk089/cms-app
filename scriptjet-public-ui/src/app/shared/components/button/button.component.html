@@ -1,0 +1,13 @@
+<ng-container *ngIf="!routerLink">
+    <a [routerLink]="routerLink" [fragment]="fragment" class="btn" [class.btn-primary]="variant === 'primary'"
+        [class.btn-secondary]="variant === 'secondary'">
+        <ng-content></ng-content>
+    </a>
+</ng-container>
+
+<ng-container *ngIf="routerLink">
+    <button [hidden]="routerLink" [type]="type" class="btn" [class.btn-primary]="variant === 'primary'"
+        [class.btn-secondary]="variant === 'secondary'">
+        <ng-content></ng-content>
+    </button>
+</ng-container>

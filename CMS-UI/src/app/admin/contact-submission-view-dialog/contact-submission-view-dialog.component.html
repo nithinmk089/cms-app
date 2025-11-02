@@ -1,0 +1,30 @@
+<div *ngIf="submission" class="space-y-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label class="form-label">From</label>
+      <p class="text-sm text-slate-800">{{ submission.name }} &lt;{{ submission.email }}&gt;</p>
+    </div>
+    <div>
+      <label class="form-label">Date</label>
+      <p class="text-sm text-slate-800">{{ submission.submittedDate | date:'medium' }}</p>
+    </div>
+  </div>
+
+  <div>
+    <label class="form-label">Subject</label>
+    <p class="text-sm font-semibold text-slate-800">{{ submission.subject }}</p>
+  </div>
+
+  <hr>
+
+  <div>
+    <label class="form-label">Message</label>
+    <div class="prose max-w-none text-sm bg-slate-50 p-3 rounded-md border">
+      <p class="whitespace-pre-wrap">{{ submission.message }}</p>
+    </div>
+  </div>
+  
+  <div class="flex justify-end space-x-3 pt-4">
+    <button type="button" (click)="onClose()" class="btn btn-secondary">Close</button>
+  </div>
+</div>

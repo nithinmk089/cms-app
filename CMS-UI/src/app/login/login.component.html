@@ -1,0 +1,27 @@
+<div class="flex items-center justify-center min-h-screen bg-slate-100">
+  <div class="w-full max-w-md p-8 space-y-6 bg-white rounded-xl shadow-lg">
+    <div>
+      <h2 class="text-3xl font-bold text-center text-slate-900">
+        ScriptJet CMS Login
+      </h2>
+    </div>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
+      <div>
+        <label for="username" class="form-label">Username</label>
+        <input id="username" formControlName="username" type="text" required class="form-input">
+      </div>
+      <div>
+        <label for="password" class="form-label">Password</label>
+        <input id="password" formControlName="password" type="password" required class="form-input">
+      </div>
+      <div>
+        <button type="submit" [disabled]="!loginForm.valid" class="btn btn-primary w-full">
+          Login
+        </button>
+      </div>
+      <p *ngIf="errorMessage" class="text-sm text-center text-red-600">
+        {{ errorMessage }}
+      </p>
+    </form>
+  </div>
+</div>

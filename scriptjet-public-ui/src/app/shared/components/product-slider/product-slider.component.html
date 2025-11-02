@@ -1,0 +1,31 @@
+<div class="swiper product-swiper">
+  <div class="swiper-wrapper pb-16">
+    <!-- Loop through products to create slides -->
+    <div *ngFor="let product of products" class="swiper-slide h-auto">
+      <div class="card h-full flex flex-col group">
+        <a [routerLink]="['/products', product.id]" class="block flex flex-col h-full">
+          <!-- Content Section -->
+          <div class="p-8 flex-grow">
+            <h3 class="text-xl font-semibold text-slate-800 mb-2">{{ product.name }}</h3>
+            <p class="text-slate-600 text-sm">
+              {{ product.tagline }}
+            </p>
+          </div>
+          <!-- Footer/Action Section -->
+          <div class="p-8 pt-0 mt-auto">
+            <span class="font-medium text-indigo-600 group-hover:text-indigo-800 transition-colors">
+              View Details &rarr;
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Pagination -->
+  <div class="swiper-pagination"></div>
+
+  <!-- Add Navigation -->
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+</div>

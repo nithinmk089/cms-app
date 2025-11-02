@@ -1,0 +1,18 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/CMS-UI/.vscode
+/CMS.API/.vs
+/CMS.API/CMS.API/.config
+/CMS.API/CMS.API/bin
+/CMS.API/CMS.API/obj
+/CMS.API/CMS.API/Properties/PublishProfiles
+/CMS.API/CMS.API/CMS.API.csproj.user
+/CMS.API/CMS.API.Data/bin
+/CMS.API/CMS.API.Data/obj
+/CMS.API/CMS.API.Models/bin
+/CMS.API/CMS.API.Models/obj
+/CMS.API/CMS.API.Services/bin
+/CMS.API/CMS.API.Services/obj
+/scriptjet-public-ui/.vscode

@@ -1,0 +1,152 @@
+<ng-container *ngIf="data$ | async as data; else loading">
+  <main>
+    <section class="relative bg-slate-900 text-white overflow-hidden">
+      <div class="absolute inset-0 bg-grid-slate-800 [mask-image:linear-gradient(to_bottom,white_20%,transparent_75%)]"></div>
+      <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4">
+          High-Quality Source Code for Developers
+        </h1>
+        <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto mb-8">
+          Accelerate your projects with production-ready, professionally written, and well-documented source code from ScriptJet.net.
+        </p>
+        <app-button [routerLink]="['/']" [fragment]="'our-products'" variant="primary">
+          Explore Products
+        </app-button>
+      </div>
+    </section>
+
+    <section id="our-products" class="py-20 bg-slate-50" *ngIf="data.products.length > 0">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Featured Products</h2>
+          <p class="mt-3 max-w-2xl mx-auto text-lg text-slate-600">
+            Our premier solutions, crafted for performance and scalability.
+          </p>
+        </div>
+
+        <div class="mt-12">
+          <app-hero-slider [products]="data.products"></app-hero-slider>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-20 bg-white">
+      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Why Choose ScriptJet.net?</h2>
+          <p class="mt-3 max-w-2xl mx-auto text-lg text-slate-600">
+            We focus on quality and support, so you can focus on building.
+          </p>
+        </div>
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-10 text-center">
+          <!-- Feature 1 -->
+          <div class="p-6">
+            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white mx-auto">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-medium text-slate-900">Production-Ready Code</h3>
+            <p class="mt-2 text-base text-slate-600">Skip the boilerplate. Our scripts are robust, secure, and ready to be deployed in your production environment.</p>
+          </div>
+          <!-- Feature 2 -->
+          <div class="p-6">
+            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white mx-auto">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-medium text-slate-900">Blazing Fast Performance</h3>
+            <p class="mt-2 text-base text-slate-600">Built on the latest technologies like .NET 8 and Angular, our code is optimized for speed and efficiency.</p>
+          </div>
+          <!-- Feature 3 -->
+          <div class="p-6">
+            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white mx-auto">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h3 class="mt-5 text-lg font-medium text-slate-900">Dedicated Support</h3>
+            <p class="mt-2 text-base text-slate-600">Your purchase includes access to our expert support team to help you with integration and any questions you may have.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section *ngIf="data.testimonials.length > 0" class="bg-slate-800 py-20 text-white">
+      <div class="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h2 class="text-3xl font-bold">What Our Customers Say</h2>
+          <p class="mt-3 max-w-2xl mx-auto text-lg text-slate-400">
+            We're proud to have earned the trust of developers and businesses.
+          </p>
+        </div>
+        <div class="mt-12">
+          <app-testimonial-slider [testimonials]="data.testimonials"></app-testimonial-slider>
+        </div>
+      </div>
+    </section>
+    
+    <section class="bg-slate-900 py-20">
+        <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-white">Built on a Modern, Robust Stack</h2>
+                <p class="mt-3 max-w-2xl mx-auto text-lg text-slate-400">
+                    We use industry-leading technologies to ensure our products are reliable, scalable, and a pleasure to work with.
+                </p>
+            </div>
+            <div class="mt-12 flex justify-center items-center space-x-8 md:space-x-12">
+                <div class="flex flex-col items-center space-y-2">
+                    <img src="/assets/images/angular_gradient.png" alt="Angular" class="h-12 w-12 md:h-16 md:w-16">
+                    <p class="text-slate-300 font-medium">Angular 19</p>
+                </div>
+                <div class="flex flex-col items-center space-y-2">
+                    <img src="/assets/images/NET.png" alt=".NET" class="h-12 w-12 md:h-16 md:w-16">
+                     <p class="text-slate-300 font-medium">.NET 8</p>
+                </div>
+                <div class="flex flex-col items-center space-y-2">
+                    <img src="/assets/images/logo-mysql.png" alt="MySQL" class="h-12 w-12 md:h-16 md:w-16">
+                     <p class="text-slate-300 font-medium">MySQL</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-50" *ngIf="data.faqs.length > 0">
+      <div class="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <h2 class="text-3xl md:text-4xl font-bold text-slate-800">Common Questions</h2>
+          <p class="mt-3 max-w-2xl mx-auto text-lg text-slate-600">
+            Here are some answers to the most common questions we receive.
+          </p>
+        </div>
+        <div class="mt-12 space-y-8">
+          <div *ngFor="let faq of data.faqs.slice(0, 3); let i = index" [ngClass]="{'pt-6 border-t border-slate-200': i > 0}">
+            <h3 class="text-lg font-semibold text-slate-900">{{ faq.question }}</h3>
+            <p class="mt-2 text-base text-slate-600">{{ faq.answerMarkdown }}</p>
+          </div>
+        </div>
+        <div class="mt-10 text-center" *ngIf="data.faqs.length > 3">
+          <a routerLink="/faqs" class="font-medium text-indigo-600 hover:text-indigo-800">
+            Have more questions? Visit our full FAQ page &rarr;
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-slate-800">
+      <div class="w-full max-w-4xl mx-auto text-center py-16 px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-extrabold text-white">
+          Ready to supercharge your next project?
+        </h2>
+        <p class="mt-4 text-lg text-slate-300">
+          Browse our library of high-quality scripts and find the perfect fit for your development needs.
+        </p>
+        <a routerLink="/products"
+          class="mt-8 inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-indigo-600 bg-white hover:bg-slate-100">
+          Browse All Products
+        </a>
+      </div>
+    </section>
+  </main>
+</ng-container>
+
+<ng-template #loading>
+  <div class="flex justify-center items-center min-h-screen">
+    <div class="animate-spin rounded-full h-24 w-24 border-b-4 border-indigo-600"></div>
+  </div>
+</ng-template>

@@ -1,0 +1,14 @@
+<footer class="bg-slate-800 text-slate-400">
+  <div class="container py-8">
+    <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left space-y-4 md:space-y-0">
+      <p class="text-sm">&copy; {{ currentYear }} ScriptJet.net. All rights reserved.</p>
+      <nav *ngIf="footerLinks$ | async as links" class="flex space-x-6">
+        <a *ngFor="let pageName of links" 
+           [routerLink]="['/', pageNameToSlug(pageName)]" 
+           class="text-sm hover:text-white transition-colors">
+          {{ formatTitle(pageName) }}
+        </a>
+      </nav>
+    </div>
+  </div>
+</footer>

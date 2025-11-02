@@ -1,0 +1,23 @@
+<div class="card overflow-hidden h-full flex flex-col group">
+  <a [routerLink]="linkUrl" class="block">
+    <!-- Image Section -->
+    <div *ngIf="imageUrl" class="relative overflow-hidden">
+      <img [src]="imageUrl" [alt]="title" class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300 ease-in-out">
+    </div>
+
+    <!-- Content Section -->
+    <div class="p-6 flex-grow">
+      <h3 class="text-xl font-semibold text-slate-800 mb-2">{{ title }}</h3>
+      <p *ngIf="description" class="text-slate-600 text-sm">
+        {{ description }}
+      </p>
+    </div>
+  </a>
+
+  <!-- Footer/Action Section (can be expanded later if needed) -->
+  <div class="p-6 pt-0 mt-auto">
+     <a [routerLink]="linkUrl" class="font-medium text-indigo-600 hover:text-indigo-800 transition-colors">
+      Read More &rarr;
+    </a>
+  </div>
+</div>

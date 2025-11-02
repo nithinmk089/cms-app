@@ -1,0 +1,52 @@
+<form [formGroup]="productForm" (ngSubmit)="onSave()" class="space-y-4">
+  <!-- Existing Fields -->
+  <div>
+    <label class="form-label">Product Name</label>
+    <input formControlName="name" class="form-input" required>
+  </div>
+  <div>
+    <label class="form-label">Tagline</label>
+    <input formControlName="tagline" class="form-input">
+  </div>
+
+  <div>
+    <label class="form-label">Marketing Description (Markdown)</label>
+    <app-markdown-editor formControlName="marketingDescriptionMarkdown"></app-markdown-editor>
+  </div>
+
+  <div>
+    <label class="form-label">Features List (Enter as comma-separated values)</label>
+    <textarea formControlName="featuresList" class="form-input" rows="3" required placeholder="e.g., Responsive Design, Dark Mode, 24/7 Support"></textarea>
+  </div>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="form-label">CodeCanyon URL</label>
+      <input formControlName="codeCanyonUrl" class="form-input" required>
+    </div>
+    <div>
+      <label class="form-label">Live Demo URL</label>
+      <input formControlName="liveDemoUrl" class="form-input" required>
+    </div>
+  </div>
+
+  <div>
+    <label class="form-label">Meta Title (SEO)</label>
+    <input formControlName="metaTitle" class="form-input" required>
+  </div>
+
+  <div>
+    <label class="form-label">Meta Description (SEO)</label>
+    <textarea formControlName="metaDescription" class="form-input" rows="3" required></textarea>
+  </div>
+
+  <div class="flex items-center">
+    <input id="isPublished" formControlName="isPublished" type="checkbox" class="h-4 w-4 text-indigo-600 border-gray-300 rounded">
+    <label for="isPublished" class="ml-2 block text-sm text-gray-900">Is Published</label>
+  </div>
+
+  <div class="flex justify-end space-x-3 pt-4">
+    <button type="button" (click)="onCancel()" class="btn btn-secondary">Cancel</button>
+    <button type="submit" [disabled]="!productForm.valid" class="btn btn-primary">Save Product</button>
+  </div>
+</form>

@@ -1,0 +1,19 @@
+<form [formGroup]="assetForm" (ngSubmit)="onSave()" class="space-y-4">
+  <p class="text-sm text-gray-600">In a full implementation, this would be a file upload component. For now, please provide a direct URL to the hosted asset.</p>
+  <div>
+    <label class="form-label">File Name</label>
+    <input formControlName="fileName" class="form-input" required>
+  </div>
+  <div>
+    <label class="form-label">URL</label>
+    <input formControlName="url" class="form-input" required>
+  </div>
+  <div>
+    <label class="form-label">Alt Text (for accessibility)</label>
+    <input formControlName="altText" class="form-input">
+  </div>
+  <div class="flex justify-end space-x-3 pt-4">
+    <button type="button" (click)="onCancel()" class="btn btn-secondary">Cancel</button>
+    <button type="submit" [disabled]="!assetForm.valid" class="btn btn-primary">Save Asset</button>
+  </div>
+</form>

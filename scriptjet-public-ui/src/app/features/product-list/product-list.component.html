@@ -1,0 +1,34 @@
+<ng-container *ngIf="products$ | async as products; else loading">
+  <!-- Page Header -->
+  <section class="bg-white border-b">
+    <div class="container py-12 text-center">
+      <h1 class="text-4xl font-extrabold text-slate-900">Our Products</h1>
+      <p class="mt-2 text-lg text-slate-600">High-quality source code to accelerate your projects.</p>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <section class="py-16">
+    <div class="container">
+      <div *ngIf="products.length > 0; else noProducts" 
+           class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <app-card *ngFor="let product of products"
+          [linkUrl]="['/products', product.id]"
+          [title]="product.name"
+          [description]="product.tagline">
+          <!-- The image could be a property on the product model in the future -->
+        </app-card>
+      </div>
+      <ng-template #noProducts>
+        <p class="text-center text-slate-500">No products have been published yet. Please check back soon!</p>
+      </ng-template>
+    </div>
+  </section>
+</ng-container>
+
+<!-- Loading State -->
+<ng-template #loading>
+  <div class="flex justify-center items-center h-96">
+    <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-indigo-600"></div>
+  </div>
+</ng-template>

@@ -1,0 +1,29 @@
+<form [formGroup]="noteForm" (ngSubmit)="onSave()" class="space-y-4">
+  <div>
+    <label class="form-label">Product</label>
+    <select formControlName="productId" class="form-input" required>
+      <option [value]="null" disabled>Select a product...</option>
+      <option *ngFor="let product of products" [value]="product.id">{{ product.name }}</option>
+    </select>
+  </div>
+  <div>
+    <label class="form-label">Version (e.g., 1.2.3)</label>
+    <input formControlName="version" class="form-input" required>
+  </div>
+  <div>
+    <label class="form-label">Release Date</label>
+    <input type="date" formControlName="releaseDate" class="form-input" required>
+  </div>
+  <div>
+    <label class="form-label">Notes</label>
+    <app-markdown-editor formControlName="notesMarkdown"></app-markdown-editor>
+  </div>
+  <div class="flex items-center">
+    <input id="isPublishedNote" formControlName="isPublished" type="checkbox" class="h-4 w-4 text-indigo-600 border-gray-300 rounded">
+    <label for="isPublishedNote" class="ml-2 block text-sm text-gray-900">Is Published</label>
+  </div>
+  <div class="flex justify-end space-x-3 pt-4">
+    <button type="button" (click)="onCancel()" class="btn btn-secondary">Cancel</button>
+    <button type="submit" [disabled]="!noteForm.valid" class="btn btn-primary">Save Note</button>
+  </div>
+</form>

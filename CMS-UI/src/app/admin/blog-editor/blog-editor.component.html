@@ -1,0 +1,25 @@
+<h2>{{ isEditMode ? 'Edit' : 'Create' }} Blog Article</h2>
+
+<form [formGroup]="articleForm" (ngSubmit)="onSubmit()">
+  <!-- Title -->
+  <div class="form-field">
+    <label for="title">Title</label>
+    <input id="title" formControlName="title" (keyup)="generateSlug()">
+  </div>
+
+  <!-- Slug (URL) -->
+  <div class="form-field">
+    <label for="slug">URL Slug</label>
+    <input id="slug" formControlName="slug">
+  </div>
+
+  <!-- Markdown Editor Container -->
+  <div class="form-field">
+    <label>Content</label>
+    <div id="editor"></div>
+  </div>
+  
+  <!-- Other fields like publish date, meta tags, etc. would go here -->
+
+  <button type="submit" [disabled]="!articleForm.valid">Save Article</button>
+</form>

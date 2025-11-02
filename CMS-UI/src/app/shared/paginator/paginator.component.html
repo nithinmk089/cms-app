@@ -1,0 +1,17 @@
+<div class="flex items-center justify-between px-4 py-3 bg-white border-t border-gray-200 sm:px-6 rounded-b-lg">
+  <div class="flex items-center">
+    <span class="text-sm text-gray-700 mr-2">Items per page:</span>
+    <select (change)="changePageSize($event)" class="form-input py-1 text-sm">
+      <option *ngFor="let size of pageSizeOptions" [value]="size" [selected]="size === pageSize">{{ size }}</option>
+    </select>
+  </div>
+  <div class="flex items-center">
+    <span class="text-sm text-gray-700">
+      {{ pageIndex * pageSize + 1 }} - {{ Math.min((pageIndex + 1) * pageSize, length) }} of {{ length }}
+    </span>
+    <div class="ml-4">
+      <button (click)="previousPage()" [disabled]="isFirstPage" class="btn btn-secondary disabled:opacity-50">Previous</button>
+      <button (click)="nextPage()" [disabled]="isLastPage" class="btn btn-secondary ml-2 disabled:opacity-50">Next</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,8 @@
+// This style is specific to the media manager table
+.thumbnail {
+  width: 80px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+  background-color: #f3f4f6; // A light gray background for broken images
+}

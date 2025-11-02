@@ -1,0 +1,14 @@
+<form [formGroup]="categoryForm" (ngSubmit)="onSave()" class="space-y-4">
+  <div>
+    <label class="form-label">Category Name</label>
+    <input formControlName="name" class="form-input" required>
+  </div>
+  <div>
+    <label class="form-label">URL Slug</label>
+    <input formControlName="slug" class="form-input" required>
+  </div>
+  <div class="flex justify-end space-x-3 pt-4">
+    <button type="button" (click)="onCancel()" class="btn btn-secondary">Cancel</button>
+    <button type="submit" [disabled]="!categoryForm.valid" class="btn btn-primary">Save Category</button>
+  </div>
+</form>

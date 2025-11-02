@@ -1,0 +1,25 @@
+<form [formGroup]="testimonialForm" (ngSubmit)="onSave()" class="space-y-4">
+  <div>
+    <label class="form-label">Product (Optional)</label>
+    <select formControlName="productId" class="form-input">
+      <option [value]="null">Select a product...</option>
+      <option *ngFor="let product of products" [value]="product.id">{{ product.name }}</option>
+    </select>
+  </div>
+  <div>
+    <label class="form-label">Customer Name</label>
+    <input formControlName="customerName" class="form-input" required>
+  </div>
+  <div>
+    <label class="form-label">Quote</label>
+    <textarea formControlName="quote" class="form-input" rows="4" required></textarea>
+  </div>
+  <div class="flex items-center">
+    <input id="isFeatured" formControlName="isFeatured" type="checkbox" class="h-4 w-4 text-indigo-600 border-gray-300 rounded">
+    <label for="isFeatured" class="ml-2 block text-sm text-gray-900">Is Featured</label>
+  </div>
+  <div class="flex justify-end space-x-3 pt-4">
+    <button type="button" (click)="onCancel()" class="btn btn-secondary">Cancel</button>
+    <button type="submit" [disabled]="!testimonialForm.valid" class="btn btn-primary">Save Testimonial</button>
+  </div>
+</form>

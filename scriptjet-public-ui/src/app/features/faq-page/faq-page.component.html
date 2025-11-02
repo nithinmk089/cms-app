@@ -1,0 +1,26 @@
+<!-- Page Header -->
+<section class="bg-white border-b">
+  <div class="container py-12 text-center">
+    <h1 class="text-4xl font-extrabold text-slate-900">Frequently Asked Questions</h1>
+    <p class="mt-2 text-lg text-slate-600">Find answers to common questions about our products and licensing.</p>
+  </div>
+</section>
+
+<!-- FAQ Content -->
+<section class="py-16">
+  <div class="container max-w-4xl mx-auto">
+    <ng-container *ngIf="faqs$ | async as faqs; else loading">
+      <div *ngIf="faqs.length > 0" class="space-y-8">
+        <div *ngFor="let faq of faqs" class="border-b pb-4">
+          <h2 class="text-xl font-semibold text-slate-800">{{ faq.question }}</h2>
+          <p class="mt-2 text-slate-600">{{ faq.answerMarkdown }}</p>
+        </div>
+      </div>
+    </ng-container>
+    <ng-template #loading>
+      <div class="flex justify-center items-center h-64">
+        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+      </div>
+    </ng-template>
+  </div>
+</section>

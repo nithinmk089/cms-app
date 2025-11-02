@@ -1,0 +1,40 @@
+:host ::ng-deep {
+  .hero-swiper {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+
+  .swiper-button-prev,
+  .swiper-button-next {
+    @apply w-12 h-12 bg-white/80 rounded-full shadow-lg
+           flex items-center justify-center 
+           text-slate-500
+           transition-all duration-300;
+
+    &:hover {
+      @apply bg-white text-indigo-600 scale-110;
+    }
+
+    &:after {
+      @apply text-xl font-extrabold;
+    }
+  }
+
+  .swiper-button-prev {
+    left: 1rem;
+  }
+
+  .swiper-button-next {
+    right: 1rem;
+  }
+  
+  // Fade effect styles
+  .swiper-slide {
+    opacity: 0 !important;
+    transition-property: opacity;
+    &.swiper-slide-active {
+      opacity: 1 !important;
+      z-index: 10;
+    }
+  }
+}

@@ -1,0 +1,13 @@
+<div class="swiper testimonial-swiper">
+    <div class="swiper-wrapper">
+        <div *ngFor="let testimonial of testimonials" class="swiper-slide flex items-center justify-center">
+            <div class="text-center px-12 pb-16">
+                <blockquote class="text-xl italic text-slate-200 leading-relaxed">"{{ testimonial.quote }}"</blockquote>
+                <cite class="block font-semibold mt-4 not-italic">{{ testimonial.customerName }}</cite>
+            </div>
+        </div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+</div>

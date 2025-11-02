@@ -1,0 +1,14 @@
+<form [formGroup]="pageForm" (ngSubmit)="onSave()" class="space-y-4">
+  <div>
+    <label class="form-label">Page Name (e.g., AboutUs, Contact)</label>
+    <input formControlName="pageName" class="form-input" required>
+  </div>
+  <div>
+    <label class="form-label">Content</label>
+    <app-markdown-editor formControlName="contentMarkdown"></app-markdown-editor>
+  </div>
+  <div class="flex justify-end space-x-3 pt-4">
+    <button type="button" (click)="onCancel()" class="btn btn-secondary">Cancel</button>
+    <button type="submit" [disabled]="!pageForm.valid" class="btn btn-primary">Save Page</button>
+  </div>
+</form>

@@ -1,0 +1,22 @@
+<form [formGroup]="userForm" (ngSubmit)="onSave()" class="space-y-4">
+  <div>
+    <label class="form-label">Username</label>
+    <input formControlName="username" class="form-input" required>
+  </div>
+  <div>
+    <label class="form-label">Role</label>
+    <select formControlName="role" class="form-input" required>
+      <option [value]="null" disabled>Select a role...</option>
+      <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+    </select>
+  </div>
+  <!-- Only show the password field when creating a new user -->
+  <div *ngIf="!isEditMode">
+    <label class="form-label">Password</label>
+    <input formControlName="password" type="password" class="form-input" required>
+  </div>
+  <div class="flex justify-end space-x-3 pt-4">
+    <button type="button" (click)="onCancel()" class="btn btn-secondary">Cancel</button>
+    <button type="submit" [disabled]="!userForm.valid" class="btn btn-primary">Save User</button>
+  </div>
+</form>
